@@ -4,15 +4,21 @@
 
 [`Dockerfile`](../Dockerfile) is a multi-stage build:
 
-1. `golang:1.25-alpine` compiles a static binary (`CGO_ENABLED=0`,
+1. `golang:1.27-alpine` compiles a static binary (`CGO_ENABLED=0`,
    `-trimpath -ldflags="-s -w"`).
 2. The final image is `gcr.io/distroless/static-debian12:nonroot` — no
    shell, no package manager, runs as the `nonroot` user. Only the compiled
    binary and a default config are copied in.
 
 ```sh
+docker run -p 8080:8080 --env-file .env \
+  -v "$PWD/config.yaml:/app/config.yaml:ro" ghcr.io/swayam5342/jgateway:latest
+```
+
+The config inside the image is only an example, so mount your own. To build the image from source instead:
+
+```sh
 docker build -t jgateway .
-docker run -p 8080:8080 --env-file .env jgateway
 ```
 
 The image bakes in `config.example.yaml` as `/app/config.yaml` — override

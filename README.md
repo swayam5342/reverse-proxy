@@ -97,8 +97,14 @@ It listens on `:8080` by default (`GATEWAY_ADDR`, or `server.addr` in the config
 ### Option B: Docker
 
 ```sh
+docker run -p 8080:8080 --env-file .env \
+  -v "$PWD/config.yaml:/app/config.yaml:ro" ghcr.io/swayam5342/jgateway:latest
+```
+
+The config inside the image is only an example, so mount your own. To build the image from source instead:
+
+```sh
 docker build -t jgateway .
-docker run -p 8080:8080 --env-file .env jgateway
 ```
 
 The image is a multi-stage build producing a minimal distroless binary that runs as a non-root user (see [`Dockerfile`](Dockerfile)).
