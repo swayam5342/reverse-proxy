@@ -4,7 +4,7 @@
 
 [`Dockerfile`](../Dockerfile) is a multi-stage build:
 
-1. `golang:1.25-alpine` compiles a static binary (`CGO_ENABLED=0`,
+1. `golang:1.27-alpine` compiles a static binary (`CGO_ENABLED=0`,
    `-trimpath -ldflags="-s -w"`).
 2. The final image is `gcr.io/distroless/static-debian12:nonroot` — no
    shell, no package manager, runs as the `nonroot` user. Only the compiled
